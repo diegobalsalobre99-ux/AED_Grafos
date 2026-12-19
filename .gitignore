@@ -72,4 +72,4 @@ Testing/
 
 # Datos generados (se regeneran con el script)
 data/*
-!data/prueba*.txt
+!data/prueba_cfc.txt

@@ -1,0 +1,11 @@
+4
+0 GRO 41.9010 2.7606 Girona Airport
+1 BDS 40.6576 17.9470 Brindisi – Salento Airport
+2 BRU 50.9014 4.4844 Brussels Airport
+3 BCN 41.2971 2.0785 Barcelona International Airport
+5
+0 1 1274.8
+0 2 1009.4
+1 0 1274.8
+2 3 1083.8
+3 2 1083.8
