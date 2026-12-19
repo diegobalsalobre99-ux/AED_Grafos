@@ -1,0 +1,17 @@
+5
+0 MAD 40.4719 -3.5626 Adolfo Suárez Madrid–Barajas Airport
+1 ACE 28.9455 -13.6052 Lanzarote Airport
+2 NTE 47.1532 -1.6107 Nantes Atlantique Airport
+3 SOU 50.9503 -1.3568 Southampton Airport
+4 LBA 53.8659 -1.6606 Leeds Bradford Airport
+10
+0 1 1574.1
+0 2 759.2
+1 0 1574.1
+1 4 2935.4
+2 0 759.2
+2 3 422.6
+3 2 422.6
+3 4 324.9
+4 1 2935.4
+4 3 324.9
