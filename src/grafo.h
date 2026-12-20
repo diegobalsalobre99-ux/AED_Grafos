@@ -25,6 +25,9 @@ public:
     int numAeropuertos();
     int numRutas();
     void mostrarAdyacencia(int v);
+    void bpa(int salida, std::vector<int>& dist,std::vector<int>& padre);
+    std::vector<int> camino(int destino, std::vector<int>& padre);
+    int buscar( std::string codigo);
 };
 
 
