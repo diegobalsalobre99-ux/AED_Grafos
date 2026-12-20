@@ -3,6 +3,7 @@
 #include <fstream>
 #include <queue>
 #include <algorithm>
+#include <limits>
 using namespace std;
 int Grafo::numAeropuertos(){
     return aeropuertos.size();
@@ -62,7 +63,7 @@ bool Grafo::leerFichero(std::string nombreFichero) {
 }
 
 
-
+//========================================================================
 
 void Grafo::bpa(int salida, vector<int>& dist, vector<int>& padre) {
     dist.resize(numAeropuertos());
@@ -88,6 +89,74 @@ void Grafo::bpa(int salida, vector<int>& dist, vector<int>& padre) {
         }
     }
 }
+//------------------------------------------------------------------
+
+void Grafo::dijkstra(int salida, std::vector<double>& dist,std::vector<int>& padre) {
+    dist.resize(numAeropuertos());
+    padre.resize(numAeropuertos());
+    vector<bool> visitado;
+    visitado.resize(numAeropuertos());
+    for(int i=0; i< numAeropuertos(); i++) {
+        dist[i]=numeric_limits<double>::infinity();
+        padre[i]= -1;
+        visitado[i]=false;
+    }
+
+    dist[salida]=0;
+    for(int j=0; j< numAeropuertos(); j++) {
+        int v= -1;
+        for (int z=0; z<numAeropuertos(); z++) {
+            if (visitado[z]==false) {
+                if (v == -1 || dist[z] < dist[v]) {
+                    v=z;
+                }
+            }
+        }
+        if (v != -1 && dist[v] != numeric_limits<double>::infinity()) {
+            visitado[v]=true;
+            for(int t=0; t<adyacencia[v].size(); t++) {
+                int w=adyacencia[v][t].indice;
+                double km =adyacencia[v][t].distancia_km;
+                if (visitado[w] == false && dist[v] + km < dist[w]) {
+                    dist[w]=dist[v]+km;
+                    padre[w]=v;
+                }
+            }
+        }
+    }
+}
+//---------------------------------------------------------------
+void Grafo::floyd (std::vector<std::vector<double>>& tabla) {
+    tabla.resize(numAeropuertos());
+    for (int i = 0; i < numAeropuertos(); i++) {
+        tabla[i].resize(numAeropuertos());
+        for (int j = 0; j < numAeropuertos(); j++) {
+            if (i == j) {
+                tabla[i][j] = 0;
+            } else {
+                tabla[i][j] = numeric_limits<double>::infinity();
+            }
+        }
+    }
+    for (int v = 0; v < numAeropuertos(); v++) {
+        for (int t = 0; t < adyacencia[v].size(); t++) {
+            int w = adyacencia[v][t].indice;
+            double km =adyacencia[v][t].distancia_km;
+            tabla[v][w] = km;
+        }
+    }
+    for (int e = 0; e < numAeropuertos(); e++) {
+        for (int o = 0; o < numAeropuertos(); o++) {
+            for (int d = 0; d < numAeropuertos(); d++) {
+                if (tabla[o][e] + tabla[e][d]  < tabla[o][d]) {
+                    tabla[o][d] = tabla[o][e]+tabla[e][d];
+                }
+            }
+        }
+    }
+}
+//-------------------------------------------------------------------
+
 vector<int> Grafo::camino(int destino, std::vector<int>& padre) {
     vector<int> resultado;
     int actual=destino;
@@ -103,7 +172,6 @@ int Grafo::buscar( std::string codigo) {
         if (aeropuertos[i].codigo == codigo) {
             return i;
         }
-
     }
     return -1;
 }
