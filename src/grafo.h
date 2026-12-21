@@ -30,9 +30,10 @@ public:
     void dijkstra(int salida, std::vector<double>& dist,std::vector<int>& padre);
     void floyd (std::vector<std::vector<double>>& tabla);
 
-
+    std::string codigo(int v);
     std::vector<int> camino(int destino, std::vector<int>& padre);
     int buscar( std::string codigo);
+    double distancia(std::vector<int> camino);
 };
 
 

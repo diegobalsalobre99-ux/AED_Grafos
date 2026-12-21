@@ -1,0 +1,7 @@
+dataset,algoritmo,aeropuertos,rutas,ms
+mundo,bpa,3214,36906,0.90178
+mundo,dijkstra,3214,36906,258.63
+espana,bpa,40,288,0.007785
+espana,dijkstra,40,288,0.061065
+espana,floyd,40,288,1.4766
+espana,dijkstra_todos_los_origenes,40,288,2.3451

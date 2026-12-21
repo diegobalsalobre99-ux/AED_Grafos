@@ -175,3 +175,19 @@ int Grafo::buscar( std::string codigo) {
     }
     return -1;
 }
+string Grafo::codigo(int v) {
+    return aeropuertos[v].codigo;
+}
+double Grafo::distancia(vector<int> trayecto) {
+    double total = 0;
+    for (int i = 0; i + 1 < trayecto.size(); i++) {
+        int a = trayecto[i];
+        int b = trayecto[i + 1];
+        for (int t = 0; t < adyacencia[a].size(); t++) {
+            if (adyacencia[a][t].indice == b) {
+                total += adyacencia[a][t].distancia_km;
+            }
+        }
+    }
+    return total;
+}
