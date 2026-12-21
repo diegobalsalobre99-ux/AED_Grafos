@@ -13,7 +13,7 @@ int Grafo::numRutas() {
 }
 void Grafo::mostrarAdyacencia(int v) {
     cout << "=====ADYACENCIA(destino distancia)====="<< endl;
-    for (int i = 0; i < adyacencia[v].size(); i++) {
+    for (size_t i = 0; i < adyacencia[v].size(); i++) {
         cout<< adyacencia[v][i].indice<< " ";
         cout<< adyacencia[v][i].distancia_km<< "Km";
         cout<< endl;
@@ -79,7 +79,7 @@ void Grafo::bpa(int salida, vector<int>& dist, vector<int>& padre) {
         int v;
         v=cola.front();
         cola.pop();
-        for (int i = 0; i < adyacencia[v].size(); i++) {
+        for (size_t i = 0; i < adyacencia[v].size(); i++) {
             int w=adyacencia[v][i].indice;
             if (dist[w]==-1) {
                 dist[w]=dist[v]+1;
@@ -114,7 +114,7 @@ void Grafo::dijkstra(int salida, std::vector<double>& dist,std::vector<int>& pad
         }
         if (v != -1 && dist[v] != numeric_limits<double>::infinity()) {
             visitado[v]=true;
-            for(int t=0; t<adyacencia[v].size(); t++) {
+            for(size_t t=0; t<adyacencia[v].size(); t++) {
                 int w=adyacencia[v][t].indice;
                 double km =adyacencia[v][t].distancia_km;
                 if (visitado[w] == false && dist[v] + km < dist[w]) {
@@ -139,7 +139,7 @@ void Grafo::floyd (std::vector<std::vector<double>>& tabla) {
         }
     }
     for (int v = 0; v < numAeropuertos(); v++) {
-        for (int t = 0; t < adyacencia[v].size(); t++) {
+        for (size_t t = 0; t < adyacencia[v].size(); t++) {
             int w = adyacencia[v][t].indice;
             double km =adyacencia[v][t].distancia_km;
             tabla[v][w] = km;
@@ -180,10 +180,10 @@ string Grafo::codigo(int v) {
 }
 double Grafo::distancia(vector<int> trayecto) {
     double total = 0;
-    for (int i = 0; i + 1 < trayecto.size(); i++) {
+    for (size_t i = 0; i + 1 < trayecto.size(); i++) {
         int a = trayecto[i];
         int b = trayecto[i + 1];
-        for (int t = 0; t < adyacencia[a].size(); t++) {
+        for (size_t t = 0; t < adyacencia[a].size(); t++) {
             if (adyacencia[a][t].indice == b) {
                 total += adyacencia[a][t].distancia_km;
             }
