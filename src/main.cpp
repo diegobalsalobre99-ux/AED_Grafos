@@ -22,7 +22,7 @@ int main() {
     g.bpa(mad, vuelos, padre);
     cout << "BPA MAD -> LBA: " << vuelos[lba] << " vuelos, camino: ";
     vector<int> c = g.camino(lba, padre);
-    for(int i = 0; i < c.size(); i++) {
+    for(size_t i = 0; i < c.size(); i++) {
         cout << c[i] << " ";
     }
     cout << endl;
@@ -31,7 +31,7 @@ int main() {
     g.dijkstra(mad, dist, padre);
     cout << "Dijkstra MAD -> LBA: " << dist[lba] << " km, camino: ";
     c = g.camino(lba, padre);
-    for (int i = 0; i < c.size(); i++) {
+    for (size_t i = 0; i < c.size(); i++) {
         cout << c[i] << " ";
     }
     cout << endl;
