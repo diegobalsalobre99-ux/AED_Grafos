@@ -1,6 +1,3 @@
-# graficas.py - Genera las graficas de la memoria a partir de los CSV de results/
-# Uso (desde la carpeta del proyecto):  py scripts/graficas.py
-# Necesita matplotlib:                  py -m pip install matplotlib
 import csv
 import matplotlib.pyplot as plt
 
@@ -17,11 +14,12 @@ with open("results/tiempos.csv", encoding="utf-8") as f:
         nombres.append(fila["dataset"] + " - " + fila["algoritmo"].replace("_", " "))
         ms.append(float(fila["ms"]))
 
-fig, ax = plt.subplots(figsize=(8, 4))
+fig, ax = plt.subplots(figsize=(9, 4.3))
 ax.barh(nombres, ms, color=AZUL, height=0.6)
-ax.set_xscale("log")                                   # los tiempos van de 0,005 a 300 ms
+ax.set_xscale("log")
 ax.set_xlabel("Tiempo (ms, escala logarítmica)")
-ax.set_title("Tiempo de cada algoritmo (media de 20 orígenes)")
+fig.suptitle("Tiempo de cada algoritmo", fontsize=12)
+ax.set_title("bpa y dijkstra: media de 20 orígenes · floyd y dijkstra todos los orígenes: una ejecución", fontsize=9, color=GRIS)
 ax.invert_yaxis()
 for i in range(len(ms)):
     ax.text(ms[i] * 1.15, i, f"{ms[i]:.3g} ms", va="center", color=GRIS, fontsize=9)
@@ -31,9 +29,9 @@ fig.tight_layout()
 fig.savefig("results/tiempos.png", dpi=150)
 print("Escrito results/tiempos.png")
 
-# ---------- 2 y 3. Menos vuelos (BPA) frente a menos km (Dijkstra) desde MAD ----------
-km_extra = []        # km de mas que tiene la ruta de menos vuelos
-vuelos_extra = []    # vuelos de mas que tiene la ruta de menos km
+
+km_extra = []
+vuelos_extra = []
 with open("results/rutas_mad.csv", encoding="utf-8") as f:
     for fila in csv.DictReader(f):
         km_extra.append(float(fila["km_bpa"]) - float(fila["km_dijkstra"]))
@@ -41,14 +39,15 @@ with open("results/rutas_mad.csv", encoding="utf-8") as f:
 
 total = len(km_extra)
 iguales = sum(1 for k in km_extra if k < 0.05)
+distintos = [k for k in km_extra if k >= 0.05]
 
 # Grafica 2: histograma de los km de mas
 fig, ax = plt.subplots(figsize=(8, 4))
-ax.hist([k for k in km_extra if k >= 0.05], bins=40, color=AZUL, edgecolor="white", linewidth=0.5)
+ax.hist(distintos, bins=40, color=AZUL, edgecolor="white", linewidth=0.5)
 ax.set_xlabel("Km de más de la ruta de menos vuelos frente a la de menos km")
 ax.set_ylabel("Número de destinos")
 ax.set_title(f"Desde MAD: en {iguales} de {total} destinos las dos rutas miden lo mismo;\n"
-             f"en el resto, la de menos vuelos es más larga (media {sum(km_extra)/total:.0f} km de más)")
+             f"en los otros {len(distintos)}, la de menos vuelos es más larga (media {sum(distintos)/len(distintos):.0f} km de más)")
 ax.grid(axis="y", color="#dddddd", linewidth=0.5)
 ax.set_axisbelow(True)
 fig.tight_layout()
